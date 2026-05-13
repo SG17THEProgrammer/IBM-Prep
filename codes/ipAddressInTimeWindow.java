@@ -13,10 +13,17 @@ public class ipAddressInTimeWindow {
 
         Set<Integer> ans = new HashSet<>();
 
-        // sliding window using 2 pointers 
+        // sliding window using 2 pointers
         int left = 0;
 
         for (int right = 0; right < n; right++) {
+            // ip = { 1, 2, 1 };
+
+            // timestamp = { 6, 10, 15 };
+
+            // t=10
+
+            //k =1 
 
             // add current IP
             freq.put(ip[right],
@@ -25,9 +32,12 @@ public class ipAddressInTimeWindow {
             // shrink window if invalid
             while (timestamp[right] - timestamp[left] > t) {
 
+                //freq kum kro : window se bhar kr rhe
                 freq.put(ip[left],
                         freq.get(ip[left]) - 1);
 
+                
+                // agar 0 ho jaaye toh just remove
                 if (freq.get(ip[left]) == 0) {
                     freq.remove(ip[left]);
                 }
@@ -50,9 +60,9 @@ public class ipAddressInTimeWindow {
 
         int[] timestamp = { 6, 10, 15 };
 
-        int k = 1;
+        int k = 1; // times
 
-        int t = 10;
+        int t = 10; // timw window
 
         // You are given a list of server requests represented by:
 
